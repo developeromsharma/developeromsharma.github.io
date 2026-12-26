@@ -1,246 +1,480 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta name="google-site-verification" content="OaAmVZ3KTZEwKHCLMIFUrtFbpsEDuRSkkzJ_qhaOXH0" />
     <meta charset="UTF-8">
+    <meta name="google-site-verification" content="OaAmVZ3KTZEwKHCLMIFUrtFbpsEDuRSkkzJ_qhaOXH0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Developer Om Sharma - Full Stack Developer Portfolio. Connect with me on LinkedIn, GitHub, and Topmate.">
-    <meta name="keywords"
-        content="Developer Om Sharma, Full Stack Developer, Logic App, .NET, React, GitHub, LinkedIn, Topmate,Azure Functions , Azure, Azure DevOps, NextJS, Typescript, Microservices ,  Legacy Modernization ">
+    <meta name="description" content="Portfolio of Om Sharma, a full-stack and cloud-native engineer specializing in .NET, Azure, React, AI-assisted development, and legacy modernization.">
+    <meta name="keywords" content="Om Sharma, .NET Developer, Azure Developer, React, Next.js, TypeScript, Microservices, Forward Deployed Engineer">
     <meta name="author" content="Om Sharma">
-    <title>Developer OM Sharma - Full Stack Developer</title>
-
-    <!-- GitHub Favicon -->
+    <title>Om Sharma | Full-Stack & Cloud-Native Engineer</title>
     <link rel="icon" href="https://github.githubassets.com/favicons/favicon.png" type="image/png">
-
-    <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
     <style>
-        /* Smooth scrolling for navigation */
-        html {
-            scroll-behavior: smooth;
+        :root {
+            --ink: #12211c;
+            --muted: #65716c;
+            --paper: #f5f7f2;
+            --surface: #ffffff;
+            --green: #1f7a57;
+            --green-dark: #155943;
+            --lime: #cde99c;
+            --line: #dde5dc;
         }
 
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
+            font-family: Inter, Aptos, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background: var(--paper);
         }
+        a { color: inherit; }
 
-        header {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 1rem;
-        }
-
-        header img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 1rem;
-        }
-
-        /* Sticky Navigation */
-        nav {
-            background-color: #222;
+        .nav {
             position: sticky;
             top: 0;
-            width: 100%;
-            z-index: 1000;
-            display: flex;
-            justify-content: center;
+            z-index: 20;
+            background: rgba(245, 247, 242, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(18, 33, 28, 0.08);
         }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 14px 20px;
-            font-size: 16px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        nav a:hover {
-            background-color: #555;
-            color: #ffd700;
-        }
-
-        section {
-            padding: 2rem;
-            max-width: 800px;
+        .nav-inner {
+            max-width: 1160px;
+            height: 72px;
             margin: auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
-
-        /* Social Links with icons */
-        .social-links {
-            list-style: none;
-            padding: 0;
-        }
-
-        .social-links li {
-            margin-bottom: 12px;
-        }
-
-        .social-links a {
+        .brand {
+            font-family: Aptos, "Segoe UI", sans-serif;
+            font-size: 19px;
+            font-weight: 800;
             text-decoration: none;
-            font-size: 18px;
-            color: black;
-            display: flex;
+        }
+        .brand span { color: var(--green); }
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #52605a;
+        }
+        .nav-links a:hover { color: var(--green); }
+
+        main { overflow: hidden; }
+        .container {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 24px;
+        }
+        .hero {
+            min-height: 610px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
             align-items: center;
+            gap: 64px;
+            padding-top: 56px;
+            padding-bottom: 56px;
         }
-
-        .social-links a i {
-            margin-right: 10px;
-            font-size: 24px;
-        }
-
-        .social-links a:hover {
-            text-decoration: underline;
-        }
-
-        .linkedin {
-            color: #0077b5;
-        }
-
-        .github {
-            color: #171515;
-        }
-
-        .topmate {
-            color: #ff6d00;
-        }
-
-        /* Contact Email Icon */
-        .email-link {
-            display: flex;
+        .eyebrow {
+            display: inline-flex;
             align-items: center;
-            font-size: 18px;
+            gap: 9px;
+            margin-bottom: 20px;
+            color: var(--green-dark);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
         }
-
-        .email-link i {
-            margin-right: 10px;
-            font-size: 20px;
-            color: #D44638;
+        .eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--green);
         }
-
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background-color: #333;
+        h1, h2, h3 {
+            font-family: Aptos, "Segoe UI", sans-serif;
+            margin-top: 0;
+        }
+        h1 {
+            max-width: 760px;
+            margin-bottom: 24px;
+            font-size: clamp(48px, 7vw, 78px);
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+        }
+        h1 em {
+            color: var(--green);
+            font-style: normal;
+        }
+        .hero-copy {
+            max-width: 670px;
+            margin: 0 0 32px;
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.7;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 48px;
+            padding: 0 20px;
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            background: var(--green);
             color: white;
-            margin-top: 2rem;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .button.secondary {
+            background: transparent;
+            color: var(--green-dark);
+        }
+        .portrait-wrap {
+            position: relative;
+            min-height: 410px;
+            display: grid;
+            place-items: center;
+        }
+        .portrait-accent {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: var(--lime);
+            transform: translate(24px, 18px);
+        }
+        .portrait {
+            position: relative;
+            width: 330px;
+            height: 390px;
+            border-radius: 180px 180px 24px 24px;
+            object-fit: cover;
+            border: 8px solid var(--surface);
+            box-shadow: 0 24px 60px rgba(18, 33, 28, 0.16);
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
-            header img {
-                width: 100px;
-                height: 100px;
-            }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .metric {
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .metric + .metric { border-left: 1px solid var(--line); }
+        .metric strong {
+            display: block;
+            font-family: Aptos, "Segoe UI", sans-serif;
+            font-size: 34px;
+            letter-spacing: -0.04em;
+        }
+        .metric span {
+            color: var(--muted);
+            font-size: 13px;
+        }
 
-            nav {
-                flex-direction: column;
-            }
+        section { padding: 92px 0; }
+        .section-heading {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 40px;
+            align-items: end;
+            margin-bottom: 42px;
+        }
+        .section-heading h2 {
+            margin-bottom: 0;
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.05;
+            letter-spacing: -0.045em;
+        }
+        .section-heading p {
+            max-width: 520px;
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
 
-            nav a {
-                text-align: center;
-                padding: 12px 0;
-            }
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .card {
+            min-height: 250px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--surface);
+        }
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf4e8;
+            color: var(--green);
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.65;
+        }
 
-            section {
-                padding: 1rem;
-            }
+        .dark-section {
+            background: var(--ink);
+            color: white;
+        }
+        .dark-section .section-heading p { color: #b6c2bc; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .skill {
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: #edf3ef;
+            font-weight: 600;
+        }
+        .skill i {
+            width: 26px;
+            color: var(--lime);
+        }
 
-            .social-links a i {
-                font-size: 20px;
-            }
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .cert {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 76px;
+            padding: 16px 18px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+        }
+        .cert i {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf4e8;
+            color: var(--green);
+        }
+        .cert span { font-weight: 700; }
+
+        .connect {
+            padding: 84px 24px;
+            background: var(--lime);
+        }
+        .connect-inner {
+            max-width: 1160px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .connect h2 {
+            max-width: 720px;
+            margin: 0;
+            font-size: clamp(36px, 5vw, 58px);
+            line-height: 1;
+            letter-spacing: -0.045em;
+        }
+        .connect-links { display: flex; gap: 10px; }
+        .connect-links a {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(18,33,28,0.18);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 180ms ease;
+        }
+        .connect-links a:hover {
+            background: var(--ink);
+            color: white;
+            transform: translateY(-3px);
+        }
+        footer {
+            padding: 24px;
+            text-align: center;
+            background: var(--ink);
+            color: #9eaea6;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .eyebrow { justify-content: center; }
+            .hero-copy { margin-left: auto; margin-right: auto; }
+            .actions { justify-content: center; }
+            .portrait-wrap { order: -1; min-height: 360px; }
+            .portrait-accent { width: 300px; height: 300px; }
+            .portrait { width: 290px; height: 340px; }
+            .section-heading { grid-template-columns: 1fr; }
+            .focus-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 620px) {
+            .nav-inner { height: 64px; }
+            .nav-links a:not(:first-child) { display: none; }
+            .hero { min-height: auto; gap: 20px; padding-top: 32px; }
+            h1 { font-size: 46px; }
+            .hero-copy { font-size: 17px; }
+            .portrait-wrap { min-height: 300px; }
+            .portrait-accent { width: 250px; height: 250px; }
+            .portrait { width: 250px; height: 290px; }
+            .metrics { grid-template-columns: 1fr; }
+            .metric + .metric { border-left: 0; border-top: 1px solid var(--line); }
+            section { padding: 68px 0; }
+            .skills-grid, .certifications { grid-template-columns: 1fr; }
+            .connect-inner { align-items: flex-start; flex-direction: column; }
         }
     </style>
 </head>
-
 <body>
-
-    <header>
-        <img src="image.jpeg" alt="Developer OM Sharma">
-        
-           <h1>Developer OM Sharma - .NET Full Stack Developer | Azure Functions & DevOps | React | Next.js | TypeScript | Microservices | Legacy Modernization | AI-Assisted Dev</h1> 
-        <p>Full Stack Developer | Cloud Native Solution Developer | Software Engineer</p>
-    </header>
-
-    <!-- Sticky Navigation Bar -->
-    <nav>
-        <a href="#about">About Me</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#connect">Connect</a>
-        <a href="#contact">Contact</a>
+    <nav class="nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="brand" href="#">Om<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#skills">Skills</a>
+                <a href="#certifications">Certifications</a>
+            </div>
+        </div>
     </nav>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Hello! I am Developer OM Sharma, a passionate Full Stack Developer with 5.7 years of experience in designing and building scalable web and cloud-native applications using .NET, C#, ReactJS, and Microsoft Azure.</p>
+    <main>
+        <header class="container hero" id="about">
+            <div>
+                <div class="eyebrow">Full-stack & cloud-native engineer</div>
+                <h1>I build software that <em>moves to production.</em></h1>
+                <p class="hero-copy">
+                    5.7 years of experience designing scalable web and cloud applications with
+                    .NET, C#, React, TypeScript, and Microsoft Azure.
+                </p>
+                <div class="actions">
+                    <a class="button" href="mailto:developeromsharma@gmail.com">Start a conversation <span aria-hidden="true">→</span></a>
+                    <a class="button secondary" href="https://github.com/developeromsharma" target="_blank" rel="noreferrer"><span aria-hidden="true">GH</span> View GitHub</a>
+                </div>
+            </div>
+            <div class="portrait-wrap" aria-label="Portrait of Om Sharma">
+                <div class="portrait-accent"></div>
+                <img class="portrait" src="image.jpeg" alt="Om Sharma">
+            </div>
+        </header>
 
-        <p>I specialize in developing modern cloud-native solutions, microservices-based architectures, and resilient enterprise applications on Azure. My experience includes backend development with .NET Core, frontend development with ReactJS, and implementing secure and scalable cloud solutions.</p>
-        <p>I am also certified in multiple cloud and AI technologies, including Microsoft Azure, AWS, Power Platform, and GitHub Copilot. Recently, I earned the Microsoft Certified: GitHub Copilot (GH-300) certification, strengthening my expertise in AI-assisted development and developer productivity.</p>
-       
-        <p>Apart from development, I actively mentor and guide aspiring developers in Azure Cloud, .NET, and certification preparation journeys. I enjoy sharing knowledge, helping others grow in their careers, and simplifying complex technical concepts.</p>
-        <p>I’m highly motivated, energetic, and driven, with excellent interpersonal skills. I am open to new challenges and committed to continuous learning and growth.</p>
-        <p>To know more about my work experience and skills, feel free to connect with me. I will be happy to discuss. Thank you!</p>
-    </section>
+        <div class="container">
+            <div class="metrics" aria-label="Professional highlights">
+                <div class="metric"><strong>5.7+</strong><span>Years of engineering experience</span></div>
+                <div class="metric"><strong>7</strong><span>Cloud, data, AI and platform certifications</span></div>
+                <div class="metric"><strong>AI+</strong><span>AI-assisted development with GitHub Copilot</span></div>
+            </div>
+        </div>
 
-    <section id="certifications">
-        <h2>Certifications</h2>
-        <ul>
-            <li>Microsoft Certified: Azure Developer Associate (AZ-204)</li>
-            <li>Microsoft Certified: Azure Fundamentals (AZ-900)</li>
-            <li>Microsoft Certified: Azure Data Fundamentals (DP-900)</li>
-            <li>Microsoft Certified: Azure AI Fundamentals (AI-900)</li>
-            <li>Microsoft Certified: Power Platform Fundamentals (PL-900)</li>
-            <li>Microsoft Certified: GitHub Copilot (GH-300)</li>
-            <li>AWS Certified Cloud Practitioner (CLF-C02)</li>
-        </ul>
-    </section>
+        <section id="expertise">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>How I create impact</h2>
+                    <p>I connect engineering quality with customer outcomes, from understanding ambiguous requirements to shipping resilient solutions.</p>
+                </div>
+                <div class="focus-grid">
+                    <article class="card">
+                        <div class="card-icon"><strong>01</strong></div>
+                        <h3>Cloud-native solutions</h3>
+                        <p>Building secure, scalable applications and APIs on Azure with .NET, Azure Functions, and modern distributed architectures.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon"><strong>02</strong></div>
+                        <h3>Full-stack delivery</h3>
+                        <p>Developing maintainable backend systems and responsive React or Next.js experiences with TypeScript and RESTful integrations.</p>
+                    </article>
+                    <article class="card">
+                        <div class="card-icon"><strong>03</strong></div>
+                        <h3>Modernization</h3>
+                        <p>Helping modernize legacy platforms through microservices, incremental migration, DevOps automation, and cloud readiness.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    <section id="connect">
-        <h2>Connect with Me</h2>
-        <ul class="social-links">
-            <li>
-                <a href="https://www.linkedin.com/in/developeromsharma/" target="_blank">
-                    <i class="fab fa-linkedin linkedin"></i> LinkedIn
-                </a>
-            </li>
-            <li>
-                <a href="https://github.com/developeromsharma" target="_blank">
-                    <i class="fab fa-github github"></i> GitHub
-                </a>
-            </li>
-            <li>
-                <a href="https://topmate.io/developeromsharma" target="_blank">
-                    <i class="fas fa-calendar-alt topmate"></i> Topmate (Book a Session)
-                </a>
-            </li> 
-        </ul>
-    </section>
+        <section class="dark-section" id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Technical toolkit</h2>
+                    <p>A practical stack spanning application development, cloud delivery, automation, and AI-assisted workflows.</p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill">C# &amp; .NET</div>
+                    <div class="skill">React &amp; Next.js</div>
+                    <div class="skill">TypeScript</div>
+                    <div class="skill">Microsoft Azure</div>
+                    <div class="skill">Azure Functions</div>
+                    <div class="skill">Microservices</div>
+                    <div class="skill">Azure DevOps</div>
+                    <div class="skill">GitHub Copilot</div>
+                </div>
+            </div>
+        </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p class="email-link">
-            <i class="fas fa-envelope"></i>
-            <a href="mailto:developeromsharma@gmail.com">developeromsharma@gmail.com</a>
-        </p>
-    </section>
+        <section id="certifications">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Continuous learning</h2>
+                    <p>Validated knowledge across Azure development, cloud fundamentals, data, AI, Power Platform, GitHub Copilot, and AWS.</p>
+                </div>
+                <div class="certifications">
+                    <div class="cert"><i aria-hidden="true">✓</i><span>Azure Developer Associate — AZ-204</span></div>
+                    <div class="cert"><i aria-hidden="true">✓</i><span>Azure Fundamentals — AZ-900</span></div>
+                    <div class="cert"><i aria-hidden="true">✓</i><span>Azure Data Fundamentals — DP-900</span></div>
+                    <div class="cert"><i aria-hidden="true">✓</i><span>Azure AI Fundamentals — AI-900</span></div>
+                    <div class="cert"><i aria-hidden="true">✓</i><span>Power Platform Fundamentals — PL-900</span></div>
+                    <div class="cert"><i aria-hidden="true">✓</i><span>GitHub Copilot — GH-300</span></div>
+                    <div class="cert"><i aria-hidden="true">✓</i><span>AWS Certified Cloud Practitioner — CLF-C02</span></div>
+                </div>
+            </div>
+        </section>
 
-    <footer>
-        <p>&copy; 2027 Developer OM Sharma</p>
-    </footer>
+        <section class="connect" id="contact">
+            <div class="connect-inner">
+                <h2>Have a complex engineering problem?</h2>
+                <div class="connect-links" aria-label="Social and contact links">
+                    <a href="https://www.linkedin.com/in/developeromsharma/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><strong>in</strong></a>
+                    <a href="https://github.com/developeromsharma" target="_blank" rel="noreferrer" aria-label="GitHub"><strong>GH</strong></a>
+                    <a href="https://topmate.io/developeromsharma" target="_blank" rel="noreferrer" aria-label="Book a session"><strong>TM</strong></a>
+                    <a href="mailto:developeromsharma@gmail.com" aria-label="Email"><strong>@</strong></a>
+                </div>
+            </div>
+        </section>
+    </main>
 
+    <footer>&copy; 2027 Om Sharma. Built for ambitious engineering work.</footer>
 </body>
-
 </html>
-
-
-
